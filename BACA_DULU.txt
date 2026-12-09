@@ -1,0 +1,27 @@
+=== CARA PAKAI & PENJELASAN JUJUR ===
+
+KENAPA BROWSER KELIHATAN KERESET:
+Reset paksa password lokal Windows lewat admin (net user) memutus kunci enkripsi lokal
+Windows DPAPI (AppData\Roaming\Microsoft\Protect). Akibatnya browser (Chrome/Edge/Brave/Opera)
+tidak bisa membaca kunci lokalnya (Local State), sehingga sesi login (cookies) & password lokal
+kelihatan hilang — padahal History, Bookmarks, Tab lama, dan daftar situs aslinya TIDAK terhapus.
+
+CARA PAKAI (FULL DIPANDU — TINGGAL TEKAN ENTER, ANTI SALAH PILIH):
+1. Jalankan lewat 1 baris PowerShell (atau Extract ZIP -> double-click JALANKAN_RECOVERY.bat):
+     irm https://raw.githubusercontent.com/rofiperlungoding/win-browser-dpapi-recovery/main/run.ps1 | iex
+   - Jika muncul prompt Administrator (UAC) -> klik "Yes".
+2. Begitu terbuka, tool langsung menampilkan CEK AWAL (READ-ONLY) secara jujur:
+   apa yang ketemu, apa yang sudah ketimpa, kenapa bisa terjadi, dan apa yang bisa vs tidak bisa
+   dipulihkan (tanpa memberi harapan palsu).
+3. Tekan ENTER untuk menjalankan PANDUAN LENGKAP OTOMATIS (5 Langkah):
+   - Jika browser masih terbuka, script otomatis mengingatkan & menawarkan menutupnya dengan rapi.
+   - Langkah 1/5: Backup aman seluruh profil browser, kunci DPAPI, & VSS Shadow Copy + ekstrak
+     Tab lama, Bookmarks, 500 History, daftar situs+username, & email Cloud Sync ke Desktop.
+   - Langkah 2/5: Bersihkan seluruh bekas task/worker/power-plan agar laptop balik adem & lancar
+     (AMAN: tidak menyentuh Control\Power, tidak menghapus OEM power plan Armoury Crate / Vantage).
+   - Langkah 3/5: Cukup pilih kondisi kamu:
+       [1] Masih ingat password Windows lama -> verifikasi offline & buka password / DPAPI.
+       [2] Lupa password lama, tapi mau coba tebak / mode 'pola' (100% offline & aman, 0 lockout).
+       [3] Benar-benar lupa -> langsung lanjut panduan Cloud Sync (Google/Microsoft) & file HTML.
+   - Langkah 4/5 & 5/5: Checklist akhir personal sesuai hasilmu (termasuk peringatan urutan
+     Sign Out -> Login via Password jika password Windows dikembalikan).
